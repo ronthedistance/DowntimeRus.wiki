@@ -1,1 +1,1 @@
-TODO: little structured diagram of infrastructutre
+![Image](https://raw.githubusercontent.com/ronthedistance/DowntimeRus/master/Images/Project%200%20Infrastructure.jpg?token=AM7WGG6OYTAOGJ53SFAA3RC5WSSIW)
