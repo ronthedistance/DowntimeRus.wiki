@@ -1,5 +1,3 @@
-Step 1: Figure out what is needed per OS
-
 Taking the easy route, Ansible would be installed on your instance beforehand, check which Ansible verion with 
 `ansible --version`
 
@@ -9,9 +7,10 @@ This means our host will be `localhost` and the beginning of the file should loo
 - hosts: localhost
   tasks:
 ```
+###### Step 1: Figuring out what to install for LAMP (per OS) 
 Since we are doing a LAMP server for Ubuntu (and Centos 7), we need Apache, MySQL and PHP and the associated packages needed to run the webserver. Remember that there are different versions of packages for each distro. 
 
-###### Note that this was done all in 1 file, but if you already know what Linux distro (between Ubuntu and Centos) then you do not have to copy the code for the other distro
+*Note that this was done all in 1 file, but if you already know what Linux distro (between Ubuntu and Centos) then you do not have to copy the code for the other distro*
 
 So for Centos (RedHat), we need `epel-release` and `yum-utils` before we can install some packages 
 ```
