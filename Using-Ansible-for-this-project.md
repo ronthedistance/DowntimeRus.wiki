@@ -25,9 +25,9 @@ So for Centos (RedHat), we need `epel-release` and `yum-utils` before we can ins
 ```
 ***Note**: because this was done in 1 file, we have to specify which OS family so the playbook doesn't get into errors when running some tasks, and like above if you do not plan on doing both, you do not need the* `when: ansible_os_family == "<OS>"`
 
-##### Step 1A: Resolving the timezone
+#### Step 1A: Resolving the timezone
 
-When installing PHP normally, it has a section where it requires a user input of where they are located in the world. Because we are automating that, we have to initialize it (preferably before installing other packages
+When installing PHP normally, it has a section where it requires a user input of where they are located in the world. Because we are automating that, we have to initialize it (preferably before installing other packages)
 
 To do this, we copy the `zoneinfo` information into the `timezone` directory (since we are in US West Coast, our code shows the path for that, edit to your location)
 ```
@@ -37,7 +37,7 @@ To do this, we copy the `zoneinfo` information into the `timezone` directory (si
       src: /usr/share/zoneinfo/US/Pacific
       dest: /etc/localtime
 ```
-
+#### Step 1B: Installing packages for each OS 
 Next we will install the packages needed in a LAMP webserver for Centos 7 and some extras 
 - **A** (httpd)
 - **M** (mariadb)
@@ -93,7 +93,26 @@ So far we showed Centos but if you are using Ubuntu (Debian), we will install th
 ```
 Perfect, now we have the basic packages for each respective OS
 
+#### Step 2: Enabling TLS/SSL on each OS
 
+So because the webserver natively looks on port 80, and HTTPS looks on port 443, so we need to edit some .conf files to force it to look at port 443. If you recall, one of the extra packages we installed for Centos was `mod_ssl`. I found how to do  this after a quick google search, which is this ![guide](http://dev.antoinesolutions.com/apache-server/mod_ssl). However because we are using Ansible, we have to make it so automatically edits the `ssl.conf` file. I use `lineinfile` to place a line after a specific comment and use `replace` to comment out a part of the .conf file.
+```
+- name: enable ssl through ssl.conf part 1 (RedHat)
+    become: yes
+    lineinfile:
+      path: /etc/httpd/conf.d/ssl.conf
+      insertbefore: '## SSL Virtual Host Content'
+      line: NameVirtualHost *:443
+    when: ansible_os_family == "RedHat"
+  - name: enable ssl through ssl.conf part 2 (RedHat)
+    become: yes
+    replace:
+      path: /etc/httpd/conf.d/ssl.conf
+      regexp: "<VirtualHost _default_:443>"
+      replace: "#<VirtualHost _default_:443>"
+    when: ansible_os_family == "RedHat"
+``` 
+For the Ubuntu, using this handy ![link](https://help.ubuntu.com/lts/serverguide/httpd.html) you can see the mod_ssl package is already installed with the apache2-common package but needs to be enabled. 
 
 
 Step : Using the playbook
