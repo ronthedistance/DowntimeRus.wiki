@@ -23,7 +23,7 @@ So for Centos (RedHat), we need `epel-release` and `yum-utils` before we can ins
     yum: pkg=yum-utils state=latest
     when: ansible_os_family == "RedHat"
 ```
-***Note**: because this was done in 1 file, we have to specify which OS family so the playbook doesn't get into errors when running some tasks, and like above*
+***Note**: because this was done in 1 file, we have to specify which OS family so the playbook doesn't get into errors when running some tasks, and like above if you do not plan on doing both, you do not need the* `when: ansible_os_family == "<OS>"`
 
 <!---
 ![ansible1](https://github.com/ronthedistance/DowntimeRus/blob/master/Images/Project0-Ansible1.png?raw=true)
