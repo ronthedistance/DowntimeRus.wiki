@@ -7,7 +7,7 @@ This means our host will be `localhost` and the beginning of the file should loo
 - hosts: localhost
   tasks:
 ```
-##### Step 1: Figuring out what to install for LAMP (per OS) 
+#### Step 1: Figuring out what to install for LAMP (per OS) 
 Since we are doing a LAMP server for Ubuntu (and Centos 7), we need Apache, MySQL and PHP and the associated packages needed to run the webserver. Remember that there are different versions of packages for each distro. 
 
 ***Note**: that this was done all in 1 file, but if you already know what Linux distro (between Ubuntu and Centos) then you do not have to copy the code for the other distro*
@@ -25,13 +25,77 @@ So for Centos (RedHat), we need `epel-release` and `yum-utils` before we can ins
 ```
 ***Note**: because this was done in 1 file, we have to specify which OS family so the playbook doesn't get into errors when running some tasks, and like above if you do not plan on doing both, you do not need the* `when: ansible_os_family == "<OS>"`
 
-<!---
-![ansible1](https://github.com/ronthedistance/DowntimeRus/blob/master/Images/Project0-Ansible1.png?raw=true)
-![ansible2](https://github.com/ronthedistance/DowntimeRus/blob/master/Images/Project0-Ansible2.png?raw=true)
-![ansible3](https://github.com/ronthedistance/DowntimeRus/blob/master/Images/Project0-Ansible3.png?raw=true)
-![ansible4](https://github.com/ronthedistance/DowntimeRus/blob/master/Images/Project0-Ansible4.png?raw=true)
-![ansible5](https://github.com/ronthedistance/DowntimeRus/blob/master/Images/Project0-Ansible5.png?raw=true)
---->
+##### Step 1A: Resolving the timezone
+
+When installing PHP normally, it has a section where it requires a user input of where they are located in the world. Because we are automating that, we have to initialize it (preferably before installing other packages
+
+To do this, we copy the `zoneinfo` information into the `timezone` directory (since we are in US West Coast, our code shows the path for that, edit to your location)
+```
+- name: resolve timezone 
+    become: yes
+    copy:
+      src: /usr/share/zoneinfo/US/Pacific
+      dest: /etc/localtime
+```
+
+Next we will install the packages needed in a LAMP webserver for Centos 7 and some extras 
+- **A** (httpd)
+- **M** (mariadb)
+- **P** (PHP and all related modules)
+- Extra packages that could come in handy (curl, git, sed, zip, mod_ssl)
+```
+- name: install all needed packages (for RedHat)
+    become: yes
+    yum: pkg={{ item }} state=latest
+    with_items:
+    - curl
+    - git
+    - httpd
+    - mariadb
+    - sed
+    - zip
+    - php
+    - php-mysql
+    - php-mbstring
+    - php-cli
+    - php-curl
+    - php-gd
+    - php-xml
+    - mod_ssl #ssl stuff
+    when: ansible_os_family == "RedHat"
+```
+
+So far we showed Centos but if you are using Ubuntu (Debian), we will install the similar equivalent packages for a LAMP webserver and some extras
+- **A** (apache2)
+- **M** (mysql-client)
+- **P** (PHP and all related modules)
+- Extra packages that could come in handy (curl, git, sed, zip)
+```
+- name: install all needed packages (for Debian)
+    become: yes
+    apt: pkg={{ item }} state=latest
+    with_items:
+    - apache2
+    - curl
+    - git
+    - mysql-client
+    - sed
+    - zip
+    - libapache2-mod-php
+    - php
+    - php-mysql
+    - php-mbstring
+    - php-cli
+    - php-curl
+    - php-gd
+    - php-xml
+    when: ansible_os_family == "Debian"
+```
+Perfect, now we have the basic packages for each respective OS
+
+
+
+
 Step : Using the playbook
 
 Since this will be done on the EC2 instance, Ansible will already be downloaded. So to run this instance use 
