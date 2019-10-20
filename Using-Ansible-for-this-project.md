@@ -95,7 +95,7 @@ Perfect, now we have the basic packages for each respective OS
 
 #### Step 2: Enabling TLS/SSL on each OS
 
-So because the webserver natively looks on port 80, and HTTPS looks on port 443, so we need to edit some .conf files to force it to look at port 443. If you recall, one of the extra packages we installed for Centos was `mod_ssl`. I found how to do  this after a quick google search, which is this ![guide](http://dev.antoinesolutions.com/apache-server/mod_ssl). However because we are using Ansible, we have to make it so automatically edits the `ssl.conf` file. I use `lineinfile` to place a line after a specific comment and use `replace` to comment out a part of the .conf file.
+So because the webserver natively looks on port 80, and HTTPS looks on port 443, so we need to edit some .conf files to force it to look at port 443. If you recall, one of the extra packages we installed for Centos was `mod_ssl`. I found how to do  this after a quick google search, which is this [guide](http://dev.antoinesolutions.com/apache-server/mod_ssl). However because we are using Ansible, we have to make it so automatically edits the `ssl.conf` file. I use `lineinfile` to place a line after a specific comment and use `replace` to comment out a part of the .conf file.
 ```
 - name: enable ssl through ssl.conf part 1 (RedHat)
     become: yes
@@ -112,7 +112,29 @@ So because the webserver natively looks on port 80, and HTTPS looks on port 443,
       replace: "#<VirtualHost _default_:443>"
     when: ansible_os_family == "RedHat"
 ``` 
-For the Ubuntu, using this handy ![link](https://help.ubuntu.com/lts/serverguide/httpd.html) you can see the mod_ssl package is already installed with the apache2-common package but needs to be enabled. 
+For the Ubuntu (Debian), using this handy [link](https://help.ubuntu.com/lts/serverguide/httpd.html) you can see the mod_ssl package is already installed with the apache2-common package but needs to be enabled. However to enable it for the apache2 for HTTPS we run a different command. For Ansible, we use the `command` option to run it. 
+```
+- name: enable ssl through mod_ssl part 1 (Debian)
+    become: yes
+    command: a2enmod ssl
+    when: ansible_os_family == "Debian"
+  - name: enable ssl through mod_ssl part 2 (Debian)
+    become: yes
+    command: a2ensite default-ssl
+    when: ansible_os_family == "Debian"
+```
+Shown in the article, you would need to provide your own certificate and private key after doing this. Because those are sensitive files, I recommend not hosting it in a public repo so we manually added those files ourselves instead of automating it.
+
+#### Step 3: Cloning the static html page
+
+To do this, one of our groupmates hosted an `index.html` file in her own repo and it is cloned and copied into the `/var/www/html` directory to be the main page of our webserver. 
+
+***Note: if you want a different index, or have one of your own, you would need to change the link (**bolded** in the code below) to the repo that it is hosted in.**
+```
+- name: clone index.html from our repo
+    become: yes
+    git: repo=**https://github.com/cacaocat-syr/buntu.git** dest=/var/www/html
+``` 
 
 
 Step : Using the playbook
