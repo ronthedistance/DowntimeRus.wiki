@@ -21,7 +21,12 @@ Click on "Launch VPC Wizard"
 
 ![image](https://user-images.githubusercontent.com/20525440/67150655-28202e00-f26f-11e9-8f4c-f9be9b2a629e.png)
 
-You can now select a VPC configuration, which decides how to subnet your network.
+You can now select a VPC configuration, which decides how to subnet your network. For the purposes of this project, we selected one public and one private.
+
+![image](https://user-images.githubusercontent.com/20525440/67155002-c1286680-f2ba-11e9-829c-f0eadb355513.png)
+
+This calls us to remember how properly subnet an IP range.For our purposes, we will input a CIDR of 10.0.0.0/22 for the public subnets (1024 hosts) and a CIDR of 10.0.0.0/20 for the private subnets (2096 hosts).
+___
 
 ![image](https://user-images.githubusercontent.com/20525440/67150657-3a9a6780-f26f-11e9-8da4-453632af349d.png)
 
