@@ -36,7 +36,10 @@ To do this, we copy the `zoneinfo` information into the `timezone` directory (si
     copy:
       src: /usr/share/zoneinfo/US/Pacific
       dest: /etc/localtime
+      when: ansible_os_family == "RedHat"
 ```
+***Note**: This seems to be done automatically in Ubuntu (Debian), so skip this if you are running Ubuntu*
+
 #### Step 1B: Installing packages for each OS 
 Next we will install the packages needed in a LAMP webserver for Centos 7 and some extras 
 - **A** (httpd)
