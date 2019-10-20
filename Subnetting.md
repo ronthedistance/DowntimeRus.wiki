@@ -1,4 +1,7 @@
+The creation of subnets starts at visiting the Subnets module in the VPC dashboard at ``` https://us-west-2.console.aws.amazon.com/vpc/ ```
+
 ![image](https://user-images.githubusercontent.com/20525440/67150667-79c8b880-f26f-11e9-92cd-354c453093dd.png)
+
 
 
 ![image](https://user-images.githubusercontent.com/20525440/67150672-83eab700-f26f-11e9-9ef3-b6716e803c30.png)
