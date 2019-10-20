@@ -129,8 +129,8 @@ Shown in the article, you would need to provide your own certificate and private
 
 To do this, one of our groupmates hosted an `index.html` file in her own repo and it is cloned and copied into the `/var/www/html` directory to be the main page of our webserver. 
 
-***Note: if you want a different index, or have one of your own, you would need to change the link (**bolded** in the code below) to the repo that it is hosted in.**
-```
+***Note**: if you want a different index, or have one of your own, you would need to change the link (bolded in the code below) to the repo that it is hosted in.**
+```YAML
 - name: clone index.html from our repo
     become: yes
     git: repo=**https://github.com/cacaocat-syr/buntu.git** dest=/var/www/html
