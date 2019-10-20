@@ -9,5 +9,5 @@ You are shown the page below. Give your route table a name and select the VPC. C
 Head back to the list of route tables and select the one you just created. On the details window below you will see multiple tables. Click on Routes. Here you will be able to view and edit routes within the new route table you created.
 ![image](https://user-images.githubusercontent.com/20525440/67150690-d035f700-f26f-11e9-9b4a-fc0675cd1f94.png)
 
-![image](https://user-images.githubusercontent.com/20525440/67155485-824bde00-f2c5-11e9-9885-5085209c5747.png)
-
+![image](https://user-images.githubusercontent.com/20525440/67155502-cb9c2d80-f2c5-11e9-82f3-39f7786c166c.png)
+in the "edit routes" section for route tables, we connect 0.0.0.0/0 (all available IPs) to the targeted internet gateway in order to allow traffic from the outside internet into our network.
