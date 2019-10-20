@@ -31,5 +31,3 @@ ___
 ![image](https://user-images.githubusercontent.com/20525440/67150657-3a9a6780-f26f-11e9-8da4-453632af349d.png)
 
 The image shown above shows current subnets. Creation of additional subnets will be it's own guide.
-
-![image](https://user-images.githubusercontent.com/20525440/67150658-438b3900-f26f-11e9-8518-75657e2b986b.png)
