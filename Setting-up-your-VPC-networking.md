@@ -2,7 +2,7 @@ Amazon Virtual Private Cloud (Amazon VPC) enables you to launch AWS resources in
 
 The VPC requires an elastic IP address in order to link to establish it's NAT gateway.
 Head to: https://us-west-2.console.aws.amazon.com/vpc
-and find the link below:
+and find the elastic IP section below:
 
 ![image](https://user-images.githubusercontent.com/20525440/67154410-0b0c4f00-f2b1-11e9-906d-fc0197f86780.png)
 
@@ -15,14 +15,16 @@ ___
 Creating the actual VPC starts by going back to the root of the VPC Module, again found at:
 
 ```https://us-west-2.console.aws.amazon.com/vpc```
+![image](https://user-images.githubusercontent.com/20525440/67154680-b3bcad80-f2b5-11e9-8f12-d9be4cf20fbe.png)
+
+Click on "Launch VPC Wizard"
 
 ![image](https://user-images.githubusercontent.com/20525440/67150655-28202e00-f26f-11e9-8f4c-f9be9b2a629e.png)
 
+You can now select a VPC configuration, which decides how to subnet your network.
 
-comments and directions
 ![image](https://user-images.githubusercontent.com/20525440/67150657-3a9a6780-f26f-11e9-8da4-453632af349d.png)
-instructions on setting the VPC : RAndom numbers 76.98.2.3/26
 
 
 ![image](https://user-images.githubusercontent.com/20525440/67150658-438b3900-f26f-11e9-8518-75657e2b986b.png)
-Further instructions and useless comments heree
+Further instructions and useless comments here
