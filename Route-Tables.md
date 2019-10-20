@@ -8,3 +8,6 @@ You are shown the page below. Give your route table a name and select the VPC. C
 
 Head back to the list of route tables and select the one you just created. On the details window below you will see multiple tables. Click on Routes. Here you will be able to view and edit routes within the new route table you created.
 ![image](https://user-images.githubusercontent.com/20525440/67150690-d035f700-f26f-11e9-9b4a-fc0675cd1f94.png)
+
+![image](https://user-images.githubusercontent.com/20525440/67155485-824bde00-f2c5-11e9-9885-5085209c5747.png)
+
