@@ -11,7 +11,7 @@ Clicking the "Allocate New Address" found at the top allows you to obtain or cre
 ![image](https://user-images.githubusercontent.com/20525440/67154588-c8984180-f2b3-11e9-9976-7cb12f1396f0.png)
 
 For our purposes, it is fine to simple Allocate one from the Amazon pool.
-
+___
 Creating the actual VPC starts by going back to the root of the VPC Module, again found at:
 
 ```https://us-west-2.console.aws.amazon.com/vpc```
